@@ -1,0 +1,22 @@
+{
+  "ensemble_model": {
+    "training_c_index": 0.782,
+    "validation_c_index": 0.758,
+    "cross_validation_c_index": 0.742,
+    "bootstrap_mean": 0.758,
+    "bootstrap_ci": [0.731, 0.785],
+    "bootstrap_se": 0.013
+  },
+  "component_weights": {
+    "xgboost": 0.45,
+    "random_forest": 0.35,
+    "logistic_regression": 0.20
+  },
+  "validation_metrics": {
+    "nri_vs_tnm": 0.187,
+    "idi_vs_tnm": 0.064,
+    "calibration_slope": 0.91,
+    "hosmer_lemeshow_p": 0.347,
+    "brier_score": 0.182
+  }
+}

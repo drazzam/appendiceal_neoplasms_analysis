@@ -1,0 +1,49 @@
+ensemble:
+  xgboost:
+    n_estimators: 1000
+    learning_rate: 0.01
+    max_depth: 6
+    subsample: 0.8
+    early_stopping_rounds: 50
+    objective: 'survival:cox'
+    eval_metric: 'cox-nloglik'
+  
+  random_forest:
+    n_estimators: 500
+    max_depth: 15
+    min_samples_split: 10
+    max_features: 'sqrt'
+    random_state: 42
+  
+  logistic_regression:
+    penalty: 'l2'
+    C: 1.0
+    max_iter: 1000
+    random_state: 42
+  
+  weights:
+    xgboost: 0.45
+    random_forest: 0.35
+    logistic_regression: 0.20
+
+bayesian_survival:
+  priors:
+    baseline_hazard: 'Gamma(2, 1)'
+    coefficients: 'Normal(0, 2.5)'
+    random_effects_tau: 'HalfCauchy(0, 1)'
+  
+  mcmc:
+    chains: 4
+    iterations: 5000
+    warmup: 2000
+    convergence_threshold: 1.01
+
+cross_validation:
+  method: 'leave_one_study_out'
+  n_folds: 5
+  stratified: true
+
+hyperparameter_tuning:
+  method: 'bayesian_optimization'
+  n_combinations: 864
+  optimization_metric: 'c_index'
