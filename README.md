@@ -95,4 +95,7 @@ MIT License - See LICENSE file for details
 
 ## Contact
 
-For questions or data requests: [Corresponding author email]
+For questions or data requests, contact:
+
+Ahmed Y. Azzam, MD, MEng, DSc(h.c.), FRCP,
+Email Address: ahmed.azzam@hsc.wvu.edu
